@@ -67,7 +67,12 @@ public class Translations
 			}
 			else
 			{
-				msg.append(Component.literal(segment.getString()));
+				//#if MC >= 26.4
+				//$$ String text = segment.getString(Integer.MAX_VALUE);
+				//#else
+				String text = segment.getString();
+				//#endif
+				msg.append(Component.literal(text));
 			}
 		}
 		return msg;

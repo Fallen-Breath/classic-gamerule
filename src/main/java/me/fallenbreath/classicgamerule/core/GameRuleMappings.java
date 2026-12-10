@@ -21,7 +21,6 @@
 package me.fallenbreath.classicgamerule.core;
 
 import com.google.common.collect.Lists;
-import com.mojang.brigadier.arguments.BoolArgumentType;
 import me.fallenbreath.classicgamerule.translation.Translations;
 import net.minecraft.ChatFormatting;
 import net.minecraft.commands.CommandSourceStack;
@@ -33,6 +32,12 @@ import org.jetbrains.annotations.NotNull;
 import java.util.List;
 import java.util.function.BiConsumer;
 import java.util.function.Function;
+
+//#if MC >= 26.4
+//$$ import net.minecraft.commands.arguments.BooleanArgument;
+//#else
+import com.mojang.brigadier.arguments.BoolArgumentType;
+//#endif
 
 public class GameRuleMappings
 {
@@ -114,7 +119,11 @@ public class GameRuleMappings
 					source.sendFailure(Translations.translatable(source, "classicgamerule.command.gamerule.set_disabled", classicName, gameRule.id()));
 					return 0;
 				},
+				//#if MC >= 26.4
+				//$$ BooleanArgument::bool
+				//#else
 				BoolArgumentType::bool
+				//#endif
 		));
 		addRule.accept("doFireTick", modernValue -> modernValue != 0);
 		addRule.accept("allowFireTicksAwayFromPlayer", modernValue -> modernValue == -1);

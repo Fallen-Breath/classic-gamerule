@@ -69,6 +69,8 @@ dependencies {
 		autoImplementation "net.fabricmc:fabric-loader:${project.fabric_loader_version}"
 	} else if (mod_brand == 'forge') {
 		forge "net.minecraftforge:forge:${project.minecraft_version}-${project.forge_version}"
+		// Architectury Loom skips Forge userdev's extraDependencies, so we need this dependency for compilation to succeed
+		compileOnly 'io.github.llamalad7:mixinextras-common:0.5.4'
 	} else if (mod_brand == 'neoforge') {
 		neoForge "net.neoforged:neoforge:${project.neoforge_version}"
 	}
